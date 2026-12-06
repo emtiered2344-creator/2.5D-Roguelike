@@ -9,6 +9,7 @@ public class RoomBehavior : MonoBehaviour
     public Transform[] spawnPoints;
     public GameObject[] boundaries;
     public GameObject pedestal;
+    public int scoreReward;
 
 
     
@@ -16,6 +17,8 @@ public class RoomBehavior : MonoBehaviour
     float maxInterval;
     Coroutine hideTimerCoroutine;
     [SerializeField] bool isSpawn;
+    [SerializeField] GameObject[] itemReward;
+    [SerializeField] Transform[] rewardPoint;
     float difficultyHealthMultiplier = 1f;
     public enum roomDifficult
     {
@@ -53,8 +56,58 @@ public class RoomBehavior : MonoBehaviour
                 {
                     bound.SetActive(false);
                 }
+                RewardPlayer();
             }
 
+        }
+    }
+
+    public void RewardPlayer()
+    {
+        GameManager.instance.AddScore(scoreReward);
+        if (itemReward == null || itemReward.Length == 0)
+        {
+            Debug.LogWarning("No reward prefabs are configured for this room.", this);
+            return;
+        }
+
+        if (rewardPoint == null || rewardPoint.Length == 0)
+        {
+            Debug.LogWarning("No reward points are configured for this room.", this);
+            return;
+        }
+
+        int rewardCount = rD == roomDifficult.Hard
+            ? 2
+            : rD == roomDifficult.Normal
+                ? Random.Range(1, 3)
+                : 1;
+        GameObject rewardPrefab = itemReward[Random.Range(0, itemReward.Length)];
+        if (rewardPrefab == null)
+        {
+            Debug.LogWarning("The selected reward prefab is not configured.", this);
+            return;
+        }
+
+        for (int i = 0; i < rewardCount; i++)
+        {
+            Transform point = rewardPoint[i % rewardPoint.Length];
+            if (point == null)
+            {
+                Debug.LogWarning("A reward point is not configured.", this);
+                continue;
+            }
+
+            GameObject rewardToSpawn = i == 1
+                ? itemReward[Random.Range(0, itemReward.Length)]
+                : rewardPrefab;
+            if (rewardToSpawn == null)
+            {
+                Debug.LogWarning("The selected reward prefab is not configured.", this);
+                continue;
+            }
+
+            Instantiate(rewardToSpawn, point.position, point.rotation);
         }
     }
 
@@ -95,18 +148,21 @@ public class RoomBehavior : MonoBehaviour
             maxTime = 45f;
             maxInterval = 3f;
             difficultyHealthMultiplier = 1f;
+            scoreReward = 10;
             break;
 
             case roomDifficult.Normal:
             maxTime = 60f;
             maxInterval = 2f;
             difficultyHealthMultiplier = 1.2f;
+            scoreReward = 25;
             break;
 
             case roomDifficult.Hard:
             maxTime = 75f;
             maxInterval = 1.5f;
             difficultyHealthMultiplier = 1.5f;
+            scoreReward = 50;
             break;
 
             default:

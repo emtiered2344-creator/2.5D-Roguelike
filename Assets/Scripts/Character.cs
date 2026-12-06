@@ -86,6 +86,7 @@ public class Character : MonoBehaviour
                 if (item != null)
                 {
                     item.ApplyTo(this);
+                    UIManager.instance.AddInventoryItem(item);
                 }
             }
         }
@@ -163,7 +164,7 @@ public class Character : MonoBehaviour
                 desiredType = Weapon.WeaponType.Katana;
                 damage = 8f;
                 attackSpeed = .5f;
-                attackRangeVal = 1.5f;
+                attackRangeVal = 1.3f;
                 break;
             case WeaponUse.Pistol:
                 desiredType = Weapon.WeaponType.Pistol;
@@ -213,6 +214,8 @@ public class Character : MonoBehaviour
         int inventoryLength = inventory == null ? 0 : inventory.Length;
         System.Array.Resize(ref inventory, inventoryLength + 1);
         inventory[inventoryLength] = item;
+
+        UIManager.instance.AddInventoryItem(item);
 
         if (hasInitialized)
         {

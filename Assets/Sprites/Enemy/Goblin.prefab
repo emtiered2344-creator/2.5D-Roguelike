@@ -250,10 +250,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   speed: 3.5
-  attackRangeVal: 1.2
+  attackRangeVal: 1
   attackSpeed: 1
   damage: 5
   health: 50
   healthMultiplier: 1
+  score: 1
   gravity: -9.81
   sprite: {fileID: 45692939176218475}

@@ -11677,6 +11677,7 @@ MonoBehaviour:
   hpTxt: {fileID: 1511608777}
   timerTxt: {fileID: 1279270074}
   scoreTxt: {fileID: 2088932036}
+  inventoryPanel: {fileID: 419477136}
 --- !u!1001 &358811217
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13876,6 +13877,106 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5338845118382403539, guid: a87aad3b92ad5b44182f8fc2c7544369, type: 3}
   m_PrefabInstance: {fileID: 417330425}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &419477136
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 419477140}
+  - component: {fileID: 419477139}
+  - component: {fileID: 419477138}
+  - component: {fileID: 419477137}
+  m_Layer: 5
+  m_Name: InventoryPanel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &419477137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 419477136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a8695521f0d02e499659fee002a26c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GridLayoutGroup
+  m_Padding:
+    m_Left: 5
+    m_Right: 5
+    m_Top: 5
+    m_Bottom: 5
+  m_ChildAlignment: 0
+  m_StartCorner: 0
+  m_StartAxis: 0
+  m_CellSize: {x: 25, y: 25}
+  m_Spacing: {x: 0, y: 0}
+  m_Constraint: 0
+  m_ConstraintCount: 2
+--- !u!114 &419477138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 419477136}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.392}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &419477139
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 419477136}
+  m_CullTransparentMesh: 1
+--- !u!224 &419477140
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 419477136}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1399359087}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -325.73486, y: -222.213}
+  m_SizeDelta: {x: 182.008, y: -30.126}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &419969667
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17207,7 +17308,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af8c15cc40c11484996d332bc209b020, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Character
-  use: 2
+  use: 3
   speed: 0
   attackRangeVal: 0
   attackSpeed: 0
@@ -17215,8 +17316,7 @@ MonoBehaviour:
   prjSpeed: 5
   maxHealth: 100
   health: 100
-  inventory:
-  - {fileID: 11400000, guid: c49dec2222df1d6468f118db8f270021, type: 2}
+  inventory: []
   maxSpeed: 5
   jump: 2.5
   gravity: -9.81
@@ -22276,7 +22376,10 @@ MonoBehaviour:
   spawnPoints: []
   boundaries: []
   pedestal: {fileID: 0}
+  scoreReward: 0
   isSpawn: 0
+  itemReward: []
+  rewardPoint: []
   rD: 0
 --- !u!1001 &671647089
 PrefabInstance:
@@ -23100,6 +23203,51 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5338845118382403539, guid: a87aad3b92ad5b44182f8fc2c7544369, type: 3}
   m_PrefabInstance: {fileID: 704774680}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &706637591
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 706637593}
+  - component: {fileID: 706637592}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &706637592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706637591}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cd996f9af509b14cbc9f78efc8932f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  score: 0
+--- !u!4 &706637593
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 706637591}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 210.32196, y: 151.0462, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &711949333
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -43264,6 +43412,7 @@ RectTransform:
   - {fileID: 512967774}
   - {fileID: 2088932035}
   - {fileID: 1279270073}
+  - {fileID: 419477140}
   m_Father: {fileID: 977770080}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -66596,3 +66745,4 @@ SceneRoots:
   - {fileID: 8273545674811558405}
   - {fileID: 977770080}
   - {fileID: 358689323}
+  - {fileID: 706637593}

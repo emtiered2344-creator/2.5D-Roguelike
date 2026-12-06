@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &32601762758913381
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4336791520662000703}
+  m_Layer: 0
+  m_Name: ItemSpawn (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4336791520662000703
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 32601762758913381}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1.94, y: 1.51, z: -0.085}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3660646422246641364}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &103967891009391975
 GameObject:
   m_ObjectHideFlags: 0
@@ -139,6 +170,37 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!1 &196794859227635818
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7331860026733102718}
+  m_Layer: 0
+  m_Name: ItemSpawn
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7331860026733102718
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 196794859227635818}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -1.795, y: 1.51, z: -0.085}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3660646422246641364}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &337313503847573203
 GameObject:
   m_ObjectHideFlags: 0
@@ -377,6 +439,8 @@ Transform:
   - {fileID: 7654319190118606894}
   - {fileID: 7602705433536579353}
   - {fileID: 829243211275273147}
+  - {fileID: 7331860026733102718}
+  - {fileID: 4336791520662000703}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &659547652706390524
@@ -425,7 +489,19 @@ MonoBehaviour:
   - {fileID: 7054419566413181957}
   - {fileID: 4688464689956527395}
   pedestal: {fileID: 4145038993213476942}
+  scoreReward: 0
   isSpawn: 0
+  itemReward:
+  - {fileID: 4354018591646747485, guid: 29687529c7cf13b43ab48aae2c188e5e, type: 3}
+  - {fileID: 2515517283752771517, guid: 86a0cd76ec51ba245bd226764b0cb4a7, type: 3}
+  - {fileID: 7608600825603426282, guid: 777cccc8b988df946975953a19087c33, type: 3}
+  - {fileID: 7731941710899945131, guid: 42ed4ca0b458e414fa89002657e31769, type: 3}
+  - {fileID: 4568178864635894940, guid: 45f0aafa162ed1b4b9839ada8353beae, type: 3}
+  - {fileID: 6925313812022984498, guid: 27942b55d9b76684ebe253a161bcbea8, type: 3}
+  - {fileID: 8706563538473906460, guid: 69fb250e76f8d5f44aadd08e8ed92d1d, type: 3}
+  rewardPoint:
+  - {fileID: 7331860026733102718}
+  - {fileID: 4336791520662000703}
   rD: 0
 --- !u!1 &819845076867442756
 GameObject:

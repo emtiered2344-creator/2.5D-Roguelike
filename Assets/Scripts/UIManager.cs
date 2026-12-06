@@ -8,6 +8,7 @@ public class UIManager : MonoBehaviour
     public TextMeshProUGUI hpTxt;
     public TextMeshProUGUI timerTxt;
     public TextMeshProUGUI scoreTxt;
+    public GameObject inventoryPanel;
 
     public static UIManager instance;
     void Awake()
@@ -29,5 +30,38 @@ public class UIManager : MonoBehaviour
     {
         hpFill.fillAmount = hp/Maxhp;
         hpTxt.text = Mathf.RoundToInt(hp).ToString() + " / " +Mathf.RoundToInt(Maxhp).ToString();
+    }
+
+    public void UpdateScore(int score)
+    {
+        scoreTxt.text = "Score: "+ score;
+    }
+
+    public void AddInventoryItem(Item item)
+    {
+        if (item == null)
+        {
+            Debug.LogError("Cannot display a missing inventory item.", this);
+            return;
+        }
+
+        if (inventoryPanel == null)
+        {
+            Debug.LogError("Cannot display the inventory item because the inventory panel is missing.", this);
+            return;
+        }
+
+        if (item.itemIcon == null)
+        {
+            Debug.LogError("Cannot display inventory item because it has no icon.", item);
+            return;
+        }
+
+        GameObject iconObject = new GameObject(item.name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        iconObject.transform.SetParent(inventoryPanel.transform, false);
+
+        Image icon = iconObject.GetComponent<Image>();
+        icon.sprite = item.itemIcon;
+        icon.preserveAspect = true;
     }
 }

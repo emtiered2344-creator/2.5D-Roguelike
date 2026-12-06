@@ -8,6 +8,7 @@ public class Enemy : MonoBehaviour
     public float damage;
     [SerializeField] public float health = 100f;
     public float healthMultiplier = 1f;
+    public int score;
     float baseHealth;
     bool hasInitializedHealth;
     GameObject poolPrefab;
@@ -114,21 +115,24 @@ public class Enemy : MonoBehaviour
             }
 
             float attackRange = Mathf.Max(0f, attackRangeVal);
-            if (direction.sqrMagnitude <= attackRange * attackRange)
+            Character player = playerTransform.GetComponent<Character>();
+            Collider[] hitColliders = Physics.OverlapSphere(transform.position, attackRange);
+            foreach (Collider hitCollider in hitColliders)
             {
-                isInAttackRange = true;
-                if (attackCooldownTimer <= 0f)
+                if (hitCollider.GetComponentInParent<Character>() == player && player != null)
                 {
-                    Character player = playerTransform.GetComponent<Character>();
-                    if (player != null)
+                    isInAttackRange = true;
+                    if (attackCooldownTimer <= 0f)
                     {
                         player.TakeDamage(damage);
+                        attackCooldownTimer = Mathf.Max(attackSpeed, 0.01f);
                     }
 
-                    attackCooldownTimer = Mathf.Max(attackSpeed, 0.01f);
+                    break;
                 }
             }
-            else if (direction.sqrMagnitude > 0.0001f)
+
+            if (!isInAttackRange && direction.sqrMagnitude > 0.0001f)
             {
                 movement = direction.normalized * speed;
             }
@@ -157,6 +161,7 @@ public class Enemy : MonoBehaviour
         if (health <= 0f)
         {
             gameObject.SetActive(false);
+            GameManager.instance.AddScore(score);
         }
     }
 
@@ -166,5 +171,11 @@ public class Enemy : MonoBehaviour
         {
             sprite.color = originalSpriteColor;
         }
+    }
+
+    void OnDrawGizmos()
+    {
+        
+        Gizmos.DrawWireSphere(transform.position, attackRangeVal);
     }
 }
