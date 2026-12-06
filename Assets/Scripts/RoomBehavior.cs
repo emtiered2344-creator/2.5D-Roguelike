@@ -1,0 +1,184 @@
+using System.Collections;
+using UnityEngine;
+
+public class RoomBehavior : MonoBehaviour
+{
+    
+    public float timer;
+    public float spawnInterval;
+    public Transform[] spawnPoints;
+    public GameObject[] boundaries;
+    public GameObject pedestal;
+
+
+    
+    float maxTime;
+    float maxInterval;
+    Coroutine hideTimerCoroutine;
+    [SerializeField] bool isSpawn;
+    float difficultyHealthMultiplier = 1f;
+    public enum roomDifficult
+    {
+        Easy,
+        Normal,
+        Hard,
+    }
+    public roomDifficult rD;
+
+    void Start()
+    {
+        SetDifficulty();
+    }
+    void Update()
+    {
+        if (isSpawn)
+        {
+            timer += Time.deltaTime;
+            spawnInterval += Time.deltaTime;
+            UIManager.instance.UpdateTimer(timer);
+            if (timer <= maxTime)
+            {
+                if (spawnInterval >= maxInterval)
+                {
+                    SpawnEnemies();
+                }
+            }
+            else
+            {
+                isSpawn = false;
+                timer = 0f;
+                UIManager.instance.timerTxt.text = "Encounter Finished";
+                hideTimerCoroutine = StartCoroutine(HideTimerText());
+                foreach (GameObject bound in boundaries)
+                {
+                    bound.SetActive(false);
+                }
+            }
+
+        }
+    }
+
+    public void StartEncounter()
+    {
+        if (hideTimerCoroutine != null)
+        {
+            StopCoroutine(hideTimerCoroutine);
+            hideTimerCoroutine = null;
+        }
+
+        SetDifficulty();
+        isSpawn = true;
+        timer = 0f;
+        spawnInterval = 0f;
+        UIManager.instance.timerTxt.gameObject.SetActive(true);
+        UIManager.instance.UpdateTimer(timer);
+        foreach (GameObject bound in boundaries)
+        {
+            bound.SetActive(true);
+        }
+        pedestal.SetActive(false);
+    }
+
+    IEnumerator HideTimerText()
+    {
+        yield return new WaitForSeconds(2f);
+        UIManager.instance.timerTxt.gameObject.SetActive(false);
+        hideTimerCoroutine = null;
+    }
+
+    void SetDifficulty()
+    {
+       
+        switch (rD)
+        {
+            case roomDifficult.Easy:
+            maxTime = 45f;
+            maxInterval = 3f;
+            difficultyHealthMultiplier = 1f;
+            break;
+
+            case roomDifficult.Normal:
+            maxTime = 60f;
+            maxInterval = 2f;
+            difficultyHealthMultiplier = 1.2f;
+            break;
+
+            case roomDifficult.Hard:
+            maxTime = 75f;
+            maxInterval = 1.5f;
+            difficultyHealthMultiplier = 1.5f;
+            break;
+
+            default:
+            Debug.Log("No Difficulty");
+            break;
+        }
+
+    }
+
+    void SpawnEnemies()
+    {
+        Debug.Log("Enemy Spawn");
+        spawnInterval = 0;
+        RoomManager roomManager = RoomManager.instance;
+        GameObject enemyPrefab = roomManager.enemies[Random.Range(0, roomManager.enemies.Length)];
+        int pointIndex = Random.Range(0,spawnPoints.Length);
+        Transform point = spawnPoints[pointIndex];
+
+        for (int i = 0; i < roomManager.enemyPool.Count; i++)
+        {
+            GameObject pooledEnemy = roomManager.enemyPool[i];
+            if (pooledEnemy == null || pooledEnemy.activeSelf)
+            {
+                continue;
+            }
+
+            Enemy enemy = pooledEnemy.GetComponent<Enemy>();
+            if (enemy == null || !enemy.IsFromPrefab(enemyPrefab))
+            {
+                continue;
+            }
+
+            pooledEnemy.transform.SetPositionAndRotation(point.position, point.rotation);
+            enemy.PrepareForSpawn(difficultyHealthMultiplier);
+            pooledEnemy.SetActive(true);
+            return;
+        }
+
+        GameObject spawnedEnemy = Instantiate(enemyPrefab, point.position, point.rotation);
+        Enemy spawnedEnemyComponent = spawnedEnemy.GetComponent<Enemy>();
+        if (spawnedEnemyComponent != null)
+        {
+            spawnedEnemyComponent.SetPoolPrefab(enemyPrefab);
+            spawnedEnemyComponent.PrepareForSpawn(difficultyHealthMultiplier);
+        }
+
+        roomManager.enemyPool.Add(spawnedEnemy);
+    }
+
+
+    void OnTriggerEnter(Collider other)
+    {
+        if(other.CompareTag("Player"))
+        {
+            RoomManager.instance.EnterRoom(gameObject);
+
+        }
+    }
+
+    public void SetEasy()
+    {
+        rD = roomDifficult.Easy;
+        StartEncounter();
+    }
+    public void SetNormal()
+    {
+        rD = roomDifficult.Normal;
+        StartEncounter();
+    }
+    public void SetHard()
+    {
+        rD = roomDifficult.Hard;
+        StartEncounter();
+    }
+}
