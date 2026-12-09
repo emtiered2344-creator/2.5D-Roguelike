@@ -14,8 +14,10 @@ public class Character : MonoBehaviour
     }
 
     public WeaponUse use;
+    public static WeaponUse? SelectedWeapon { get; set; }
 
     Camera mainCamera;
+    Vector3 cameraFollowOffset;
     [Header("Movement Stat")]
     public float speed;
     public float attackRangeVal;
@@ -77,6 +79,17 @@ public class Character : MonoBehaviour
         }
 
         mainCamera = Camera.main;
+        if (mainCamera != null)
+        {
+            cameraFollowOffset = mainCamera.transform.position - transform.position;
+        }
+
+        if (SelectedWeapon.HasValue)
+        {
+            use = SelectedWeapon.Value;
+            SelectedWeapon = null;
+        }
+
         WeaponUpdate();
 
         if (inventory != null)
@@ -92,6 +105,14 @@ public class Character : MonoBehaviour
         }
 
         hasInitialized = true;
+    }
+
+    void LateUpdate()
+    {
+        if (mainCamera != null)
+        {
+            mainCamera.transform.position = transform.position + cameraFollowOffset;
+        }
     }
 
     // Update is called once per frame
@@ -387,8 +408,14 @@ public class Character : MonoBehaviour
         health = Mathf.Max(0f, health - damageAmount);
         if (health <= 0f)
         {
+            UIManager.instance.GameOver();
             gameObject.SetActive(false);
         }
+    }
+
+    public void Heal(float hpHeal)
+    {
+        health += hpHeal;
     }
 
     void ResetSpriteColor()

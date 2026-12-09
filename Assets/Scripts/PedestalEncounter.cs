@@ -38,6 +38,12 @@ public class PedestalEncounter : MonoBehaviour
 
     void StartEncounter()
     {
+        if (rB.isFinal)
+        {
+            rB.StartEncounter();
+            return;
+        }
+
         difficultyMenu.SetActive(true);
     }
 }

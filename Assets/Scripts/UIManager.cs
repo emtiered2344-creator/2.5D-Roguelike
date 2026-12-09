@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
@@ -9,6 +10,12 @@ public class UIManager : MonoBehaviour
     public TextMeshProUGUI timerTxt;
     public TextMeshProUGUI scoreTxt;
     public GameObject inventoryPanel;
+
+    public GameObject gameOverPanel;
+    public TextMeshProUGUI gmOverScoreTxt;
+
+    public GameObject finishPanel;
+    public TextMeshProUGUI finishScoreTxt;
 
     public static UIManager instance;
     void Awake()
@@ -63,5 +70,35 @@ public class UIManager : MonoBehaviour
         Image icon = iconObject.GetComponent<Image>();
         icon.sprite = item.itemIcon;
         icon.preserveAspect = true;
+    }
+
+    public void GameOver()
+    {
+        gameOverPanel.SetActive(true);
+        gmOverScoreTxt.text = "Score: "+ GameManager.instance.score;
+    }
+
+    public void GameFinish()
+    {
+        finishPanel.SetActive(true);
+        finishScoreTxt.text = "Score: "+ GameManager.instance.score;
+    }
+
+    public void Restart()
+    {
+        Character character = FindFirstObjectByType<Character>(FindObjectsInactive.Include);
+        if (character == null)
+        {
+            Debug.LogError("Cannot restart because the character could not be found.", this);
+            return;
+        }
+
+        Character.SelectedWeapon = character.use;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+
+    public void Menu()
+    {
+        SceneManager.LoadScene("MainMenu");
     }
 }

@@ -11,6 +11,8 @@ public class RoomBehavior : MonoBehaviour
     public GameObject pedestal;
     public int scoreReward;
 
+    public bool isFinal;
+
 
     
     float maxTime;
@@ -56,7 +58,21 @@ public class RoomBehavior : MonoBehaviour
                 {
                     bound.SetActive(false);
                 }
+
                 RewardPlayer();
+                if (isFinal)
+                {
+                    UIManager.instance.GameFinish();
+                    Character player = FindFirstObjectByType<Character>();
+                    if (player != null)
+                    {
+                        player.gameObject.SetActive(false);
+                    }
+                    else
+                    {
+                        Debug.LogWarning("Cannot deactivate the character because none was found.", this);
+                    }
+                }
             }
 
         }
@@ -64,6 +80,16 @@ public class RoomBehavior : MonoBehaviour
 
     public void RewardPlayer()
     {
+        Character player = FindFirstObjectByType<Character>();
+        if (player != null)
+        {
+             player.Heal(15);
+        }
+        else
+        {
+            Debug.LogWarning("Cannot heal the player because no Character was found.", this);
+        }
+
         GameManager.instance.AddScore(scoreReward);
         if (itemReward == null || itemReward.Length == 0)
         {

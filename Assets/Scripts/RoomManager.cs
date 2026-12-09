@@ -18,6 +18,7 @@ public class RoomManager : MonoBehaviour
     private int currentRoomIndex = -1;
 
     public GameObject[] prefabRooms;
+    public GameObject finalRoom;
     public int numOfRoomGen;
     float xOffSet = 37.5f;
 
@@ -40,6 +41,7 @@ public class RoomManager : MonoBehaviour
         {
             Instantiate(prefabRooms[Random.Range(0,prefabRooms.Length)], new Vector3( (x+1) * xOffSet, 0, 0), Quaternion.identity);
         }
+        Instantiate(finalRoom, new Vector3( (numOfRoomGen+1) * xOffSet, 0, 0), Quaternion.identity);
     }
 
     public void EnterRoom(GameObject room)
