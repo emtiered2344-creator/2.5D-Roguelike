@@ -39,26 +39,15 @@ public class Projectile : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         Enemy enemy = other.GetComponentInParent<Enemy>();
-            if (enemy != null)
-            {
-                enemy.TakeDamage(projectileDmg);
-                gameObject.SetActive(false);
-            }
-        
-
-        /*if (other.CompareTag("Enemy"))
+        if (enemy != null)
         {
-            Enemy enemy = other.GetComponentInParent<Enemy>();
-            if (enemy != null)
-            {
-                enemy.TakeDamage(projectileDmg);
-                gameObject.SetActive(false);
-            }
+            enemy.TakeDamage(projectileDmg);
         }
-        else
+        else if (!other.CompareTag("Obstacle"))
         {
-            gameObject.SetActive(false);
-        }*/
-        
+            return;
+        }
+
+        gameObject.SetActive(false);
     }
 }

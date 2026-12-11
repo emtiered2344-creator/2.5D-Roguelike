@@ -20,6 +20,7 @@ public class Enemy : MonoBehaviour
     Animator anim;
     Color originalSpriteColor;
     float attackCooldownTimer;
+    [SerializeField] AudioSource hitFxEnemy;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -150,6 +151,9 @@ public class Enemy : MonoBehaviour
 
     public void TakeDamage(float damageAmount)
     {
+
+        hitFxEnemy.Play();
+        
         if (sprite != null)
         {
             sprite.color = Color.red;

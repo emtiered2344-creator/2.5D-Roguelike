@@ -18,5 +18,8 @@ public class Weapon : MonoBehaviour
     public bool isRange;
 
     public Animator anim;
+
+    public AudioSource weaponSound;
+    
     
 }

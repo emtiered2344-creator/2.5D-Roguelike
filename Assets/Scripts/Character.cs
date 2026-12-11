@@ -55,10 +55,12 @@ public class Character : MonoBehaviour
     [SerializeField] Transform attackRange;
     [SerializeField] Transform attackPoint;
     [SerializeField] Transform weaponPoint;
+    Vector3 weaponPointScale;
 
     [SerializeField] List<GameObject> bulletPool = new List<GameObject>();
     Color originalSpriteColor;
     //public bool isDashing = false;
+    [SerializeField] AudioSource hitFx;
 
 
     void Start()
@@ -76,6 +78,11 @@ public class Character : MonoBehaviour
         if (sprite != null)
         {
             originalSpriteColor = sprite.color;
+        }
+
+        if (weaponPoint != null)
+        {
+            weaponPointScale = weaponPoint.localScale;
         }
 
         mainCamera = Camera.main;
@@ -165,31 +172,31 @@ public class Character : MonoBehaviour
             case WeaponUse.Sword:
                 desiredType = Weapon.WeaponType.Sword;
                 attackSpeed = 1f;
-                damage = 10f;
+                damage = 13f;
                 attackRangeVal = 1.25f;
                 break;
             case WeaponUse.Bow:
                 desiredType = Weapon.WeaponType.Bow;
-                damage = 8f;
+                damage = 10f;
                 prjSpeed = 7f;
                 attackSpeed = 1f;
                 break;
             case WeaponUse.Staff:
                 desiredType = Weapon.WeaponType.Staff;
-                damage = 10f;
+                damage = 13f;
                 prjSpeed = 7f;
                 attackSpeed = 1.1f;
                 attackRangeVal = 1f;
                 break;
             case WeaponUse.Katana:
                 desiredType = Weapon.WeaponType.Katana;
-                damage = 8f;
+                damage = 10f;
                 attackSpeed = .5f;
                 attackRangeVal = 1.3f;
                 break;
             case WeaponUse.Pistol:
                 desiredType = Weapon.WeaponType.Pistol;
-                damage = 5f;
+                damage = 8f;
                 prjSpeed = 10f;
                 attackSpeed = .4f;
                 break;
@@ -288,6 +295,10 @@ public class Character : MonoBehaviour
                 Vector3 weaponRotation = weaponPoint.eulerAngles;
                 weaponRotation.z = Mathf.Atan2(direction.z, direction.x) * Mathf.Rad2Deg;
                 weaponPoint.eulerAngles = weaponRotation;
+                weaponPoint.localScale = new Vector3(
+                    weaponPointScale.x,
+                    weaponPointScale.y * (direction.x < 0f ? -1f : 1f),
+                    weaponPointScale.z);
             }
         }
     }
@@ -335,6 +346,7 @@ public class Character : MonoBehaviour
         }
 
         Debug.Log("Click");
+        weapon.weaponSound.Play();
         weapon.anim.SetTrigger("Attack");
 
         Collider[] hitColliders = Physics.OverlapSphere(attackRange.position, attackRangeVal);
@@ -398,6 +410,8 @@ public class Character : MonoBehaviour
 
     public void TakeDamage(float damageAmount)
     {
+        hitFx.Play();
+
         if (sprite != null)
         {
             sprite.color = Color.red;

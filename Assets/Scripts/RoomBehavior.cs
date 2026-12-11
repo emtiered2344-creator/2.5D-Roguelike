@@ -21,6 +21,7 @@ public class RoomBehavior : MonoBehaviour
     [SerializeField] bool isSpawn;
     [SerializeField] GameObject[] itemReward;
     [SerializeField] Transform[] rewardPoint;
+    [SerializeField] AudioSource encounterFinish;
     float difficultyHealthMultiplier = 1f;
     public enum roomDifficult
     {
@@ -58,7 +59,8 @@ public class RoomBehavior : MonoBehaviour
                 {
                     bound.SetActive(false);
                 }
-
+                ClearEnemies();
+                encounterFinish.Play();
                 RewardPlayer();
                 if (isFinal)
                 {
@@ -236,6 +238,17 @@ public class RoomBehavior : MonoBehaviour
         }
 
         roomManager.enemyPool.Add(spawnedEnemy);
+    }
+
+    void ClearEnemies()
+    {
+        foreach (GameObject enemy in RoomManager.instance.enemyPool)
+        {
+            if (enemy != null)
+            {
+                enemy.SetActive(false);
+            }
+        }
     }
 
 
